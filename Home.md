@@ -8,3 +8,5 @@
 
 * [[Идеи|Ideas]]
 * [[Разработка|Development]]
+
+_In vino veritas_

@@ -6,7 +6,7 @@
 
 * [[Идеи|Ideas]]
 * [[План действий|Roadmap]]
-* [[Документаци|Documentation]]
+* [[Документация|Documentation]]
 
 
 _In vino veritas_

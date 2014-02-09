@@ -5,7 +5,7 @@
 ## Protocol description
 
 
-* When player connects to game server it introduced himself by his unique ID:
+* When game client connects to game server it introduced himself by his unique ID:
 
 | Variable       | Lenght(bytes)  | Description                           |
 | ---------------|:--------------:|---------------------------------------|
@@ -13,11 +13,12 @@
 | character id   |      16         | id of the character the player chose to use |
 
 * Server dispatches following to all clients, when new client connects and introduces himself:
+* This message is repeated per every player that is already connected to the game
 
 | Variable       | Lenght(bytes)  | Description                           |
 | ---------------|:--------------:|---------------------------------------|
-| message        |      4         | ascii "WAIT"  - 0x57414954             |
-| player id      |      16        | player's unique id, known to server  |
+| message        |      4         | ascii "WAIT"  - 0x57414954            |
+| player id      |      16        | player's unique id, known to server   |
 | character id   |      16        | id of the character the player chose to use |
 | pid            |      1         | generated player id                   |
 

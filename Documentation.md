@@ -25,8 +25,7 @@ At this stage, game client should enter some waiting state, with "cancel" button
 
 | Variable    | Lenght(bytes)  | Description                           |
 | ------------|:--------------:|---------------------------------------|
-| message     |      4         | STOP (0x53544f50)                     |
-
+| message     |      4         | QUIT(0x51554954 )                     |
 
 * Now server will look for opponents, when game is ready it will dispatch following
 to all participating clients. This message will repeat for every player

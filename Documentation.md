@@ -6,7 +6,7 @@
 
 
 * When game client connects to game server it introduces himself by his unique ID:
-(in the future this will be replaces with more secure handshake)
+(in the future this will be replaced with more secure handshake)
 
 | Variable       | Lenght(bytes)  | Description                           |
 | ---------------|:--------------:|---------------------------------------|

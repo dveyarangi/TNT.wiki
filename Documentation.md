@@ -5,7 +5,7 @@
 ## Protocol description
 
 
-* When game client connects to game server it introduced himself by his unique ID:
+* When game client connects to game server it introduces himself by his unique ID:
 (in the future this will be replaces with more secure handshake)
 
 | Variable       | Lenght(bytes)  | Description                           |

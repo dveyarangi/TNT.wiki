@@ -12,13 +12,21 @@
 | ---------------|:--------------:|---------------------------------------|
 | player id      |      16         | player's unique id, known to server  |
 
-* When player wants a game with random opponents,  it declares to the server:
+* When player wants a game with random opponents,  it declares to the server.
+At this stage, game client should enter some waiting state, with "cancel" button for player
 
 | Variable       | Lenght(bytes)  | Description                           |
 | ---------------|:--------------:|---------------------------------------|
 | message        |      4         | GAME (0x47414d45)                       |
 | game type      |      2         | just 0x01 for now                      |
 | character id   |      16        | id of the character the player chose to use |
+
+* If player decides to leave game during the game waiting stage, or any other time:
+
+| Variable    | Lenght(bytes)  | Description                           |
+| ------------|:--------------:|---------------------------------------|
+| message     |      4         | STOP (0x53544f50)                     |
+
 
 * Now server will look for opponents, when game is ready it will dispatch following
 to all participating clients. This message will repeat for every player
@@ -29,20 +37,22 @@ to all participating clients. This message will repeat for every player
 | player id      |      16        | player's unique id, known to server  |
 | character id   |      16        | id of the character the player chose to use |
 | pid            |      1         | short generated player id for faster in-game messages |
+| track number   |      1         | player's racing track number          |
 
-* When player is ready to start the game he sends following message to the server:
+* When all players are connected and waiting, server sends game start signal:
 
 | Variable    | Lenght(bytes)  | Description                           |
 | ------------|:--------------:|---------------------------------------|
 | message     |      4         | GOGO (0x474f474f)                     |
 
-* If player decides to leave game during the game waiting stage, or any other time:
+* When game client receives the start signal, it responds the same:
 
 | Variable    | Lenght(bytes)  | Description                           |
 | ------------|:--------------:|---------------------------------------|
-| message     |      4         | STOP (0x53544f50)                     |
+| message     |      4         | GOGO (0x474f474f)                     |
 
-* When all players are ready, server sents following to all clients:
+* When all clients responded server sends start once again.
+When client receives this it should start the game calculations.
 
 | Variable   | Lenght(bytes)  | Description                           |
 | -----------|:--------------:|---------------------------------------|

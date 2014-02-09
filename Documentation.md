@@ -4,9 +4,11 @@
 
 ## Protocol description
 
-### Server packet:
+### Server packet
 
-| Variable   | lenght(bytes)  | Description                           |
+This packet is periodically sent by server to synchronize client state
+
+| Variable   | Lenght(bytes)  | Description                           |
 | -----------|:--------------:|---------------------------------------|
 | player id  |      1         | player this packet addresses          |
 | state time |      4         | time of the character this state      |
@@ -17,8 +19,16 @@
 
 
 
-### Client packet:
+### Client packet
 
+This packet is sent when a player performs an action
+
+| Variable    | Lenght(bytes)  | Description                           |
+| ------------|:--------------:|---------------------------------------|
+| player id   |      1         | player this packet addresses          |
+| action time |      4         | time of the character action          |
+| action      |      1         | * 1 - jump                            |
+|             |                | * 2 - accelerate                      |
 
 ## Links
 * [[Some theory|http://www.gabrielgambetta.com/fpm1.html]]

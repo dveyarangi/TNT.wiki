@@ -6,34 +6,47 @@
 
 
 * When game client connects to game server it introduced himself by his unique ID:
+(in the future this will be replaces with more secure handshake)
 
 | Variable       | Lenght(bytes)  | Description                           |
 | ---------------|:--------------:|---------------------------------------|
 | player id      |      16         | player's unique id, known to server  |
-| character id   |      16         | id of the character the player chose to use |
 
-* Server dispatches following to all clients, when new client connects and introduces himself:
-* This message is repeated per every player that is already connected to the game
+* When player wants a game with random opponents,  it declares to the server:
 
 | Variable       | Lenght(bytes)  | Description                           |
 | ---------------|:--------------:|---------------------------------------|
-| message        |      4         | ascii "WAIT"  - 0x57414954            |
-| player id      |      16        | player's unique id, known to server   |
+| message        |      4         | GAME (0x47414d45)                       |
+| game type      |      2         | just 0x01 for now                      |
 | character id   |      16        | id of the character the player chose to use |
-| pid            |      1         | generated player id                   |
+
+* Now server will look for opponents, when game is ready it will dispatch following
+to all participating clients. This message will repeat for every player
+
+| Variable       | Lenght(bytes)  | Description                           |
+| ---------------|:--------------:|---------------------------------------|
+| message        |      4         | GAME (0x47414d45)                                |
+| player id      |      16        | player's unique id, known to server  |
+| character id   |      16        | id of the character the player chose to use |
+| pid            |      1         | short generated player id for faster in-game messages |
 
 * When player is ready to start the game he sends following message to the server:
 
 | Variable    | Lenght(bytes)  | Description                           |
 | ------------|:--------------:|---------------------------------------|
-| message     |      4         | ascii "GOGO"  - 0x474f474f            |
+| message     |      4         | GOGO (0x474f474f)                     |
+
+* If player decides to leave game during the game waiting stage, or any other time:
+
+| Variable    | Lenght(bytes)  | Description                           |
+| ------------|:--------------:|---------------------------------------|
+| message     |      4         | STOP (0x53544f50)                     |
 
 * When all players are ready, server sents following to all clients:
 
 | Variable   | Lenght(bytes)  | Description                           |
 | -----------|:--------------:|---------------------------------------|
-| message    |      4         | ascii "GOGO"  - 0x474f474f            |
-
+| message    |      4         | GOGO (0x474f474f)                     |
 
 * Following packet is periodically sent by server to synchronize client state;
 Client will receive state updates for all participating players

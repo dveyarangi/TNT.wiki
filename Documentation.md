@@ -21,7 +21,7 @@ At this stage, game client should enter some waiting state, with "cancel" button
 | game type      |      2         | just 0x01 for now                      |
 | character id   |      16        | id of the character the player chose to use |
 
-* If player decides to leave game during the game waiting stage, or any other time:
+* If player decides to leave game during the game waiting stage:
 
 | Variable    | Lenght(bytes)  | Description                           |
 | ------------|:--------------:|---------------------------------------|
@@ -72,13 +72,15 @@ mark game end, to simplify message parsing.
 |            |                | * 2 - accelerate                      |
 |            |                | * 255 - game over                     |
 
-* Following packet is sent by client when player performs an action
+* Following packet is sent by client when player performs an action. Special action id will be
+sent if the player decided to leave game in the middle.
 
 | Variable    | Lenght(bytes)  | Description                           |
 | ------------|:--------------:|---------------------------------------|
 | action time |      4         | time of the character action          |
 | action      |      1         | * 1 - jump                            |
 |             |                | * 2 - accelerate                      |
+|             |                | * 255 - player quit                   |
 
 
 * Following packet sent by server to inform client of match result; It repeats according to number of players:

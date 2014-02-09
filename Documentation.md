@@ -59,7 +59,8 @@ When client receives this it should start the game calculations.
 | message    |      4         | GOGO (0x474f474f)                     |
 
 * Following packet is periodically sent by server to synchronize client state;
-Client will receive state updates for all participating players
+Client will receive state updates for all participating players. Special action number will
+mark game end, to avoid more complex parsing
 
 | Variable   | Lenght(bytes)  | Description                           |
 | -----------|:--------------:|---------------------------------------|

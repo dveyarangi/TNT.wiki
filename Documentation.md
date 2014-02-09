@@ -60,7 +60,7 @@ When client receives this it should start the game calculations.
 
 * Following packet is periodically sent by server to synchronize client state;
 Client will receive state updates for all participating players. Special action number will
-mark game end, to avoid more complex parsing
+mark game end, to simplify message parsing.
 
 | Variable   | Lenght(bytes)  | Description                           |
 | -----------|:--------------:|---------------------------------------|

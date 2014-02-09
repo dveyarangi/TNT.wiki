@@ -8,14 +8,14 @@
 * When game client connects to game server it introduces himself by his unique ID:
 (in the future this will be replaced with more secure handshake)
 
-| Variable       | Len           | Description                           |
+| Variable       | Size | Description                           |
 | ---------------|:--------------:|---------------------------------------|
 | player id      |      16         | player's unique id, known to server  |
 
 * When player wants a game with random opponents,  it declares to the server.
 At this stage, game client should enter some waiting state, with "cancel" button for player
 
-| Variable       | Len           | Description                           |
+| Variable       | Size | Description                           |
 | ---------------|:--------------:|---------------------------------------|
 | message        |      4         | GAME (0x47414d45)                       |
 | game type      |      2         | just 0x01 for now                      |
@@ -23,14 +23,14 @@ At this stage, game client should enter some waiting state, with "cancel" button
 
 * If player decides to leave game during the game waiting stage:
 
-| Variable       | Len           | Description                           |
+| Variable       | Size | Description                           |
 | ------------|:--------------:|---------------------------------------|
 | message     |      4         | QUIT(0x51554954 )                     |
 
 * Now server will look for opponents, when game is ready it will dispatch following
 to all participating clients. This message will repeat for every player
 
-| Variable       | Len           | Description                           |
+| Variable       | Size | Description                           |
 | ---------------|:--------------:|---------------------------------------|
 | message        |      4         | GAME (0x47414d45)                                |
 | player id      |      16        | player's unique id, known to server  |
@@ -40,20 +40,20 @@ to all participating clients. This message will repeat for every player
 
 * When all players are connected and waiting, server sends game start signal:
 
-| Variable       | Len           | Description                           |
+| Variable       | Size | Description                           |
 | ------------|:--------------:|---------------------------------------|
 | message     |      4         | GOGO (0x474f474f)                     |
 
 * When game client receives the start signal, it responds the same:
 
-| Variable       | Len           | Description                           |
+| Variable       | Size | Description                           |
  ------------|:--------------:|---------------------------------------|
 | message     |      4         | GOGO (0x474f474f)                     |
 
 * When all clients responded server sends start once again.
 When client receives this it should start the game calculations.
 
-| Variable       | Len           | Description                           |
+| Variable       | Size | Description                           |
 | -----------|:--------------:|---------------------------------------|
 | message    |      4         | GOGO (0x474f474f)                     |
 
@@ -61,7 +61,7 @@ When client receives this it should start the game calculations.
 Client will receive state updates for all participating players. Special action number will
 mark game end, to simplify message parsing.
 
-| Variable       | Len           | Description                           |
+| Variable       | Size | Description                           |
 | -----------|:--------------:|---------------------------------------|
 | pid        |      1         | player this packet addresses          |
 | state time |      4         | time of the character this state      |
@@ -74,7 +74,7 @@ mark game end, to simplify message parsing.
 * Following packet is sent by client when player performs an action. Special action id will be
 sent if the player decided to leave game in the middle.
 
-| Variable       | Len           | Description                           |
+| Variable       | Size | Description                           |
 | ------------|:--------------:|---------------------------------------|
 | action time |      4         | time of the character action          |
 | action      |      1         | * 1 - jump                            |
@@ -84,7 +84,7 @@ sent if the player decided to leave game in the middle.
 
 * Following packet sent by server to inform client of match result; It repeats according to number of players:
 
-| Variable       | Len           | Description                           |
+| Variable       | Size | Description                           |
 | -----------|:--------------:|---------------------------------------|
 | pid        |      1         | player this packet addresses          |
 | time       |      4         | game time the player finished         |

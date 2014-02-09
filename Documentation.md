@@ -5,14 +5,14 @@
 ## Protocol description
 
 
-* When game client connects to game server it introduces himself by his unique ID:
+1) When game client connects to game server it introduces himself by his unique ID:
 (in the future this will be replaced with more secure handshake)
 
 | Variable       | Size | Description                           |
 | ---------------|:--------------:|---------------------------------------|
 | player id      |      16         | player's unique id, known to server  |
 
-* When player wants a game with random opponents,  it declares to the server.
+2) When player wants a game with random opponents,  it declares to the server.
 At this stage, game client should enter some waiting state, with "cancel" button for player
 
 | Variable       | Size | Description                           |
@@ -21,13 +21,14 @@ At this stage, game client should enter some waiting state, with "cancel" button
 | game type      |      2         | just 0x01 for now                      |
 | character id   |      16        | id of the character the player chose to use |
 
-* If player decides to leave game during the game waiting stage:
+3) If player decides to leave game during the game waiting stage:
 
 | Variable       | Size | Description                           |
 | ------------|:--------------:|---------------------------------------|
 | message     |      4         | QUIT(0x51554954 )                     |
 
-* Now server will look for opponents, when game is ready it will dispatch following
+
+4) Now server will look for opponents, when game is ready it will dispatch following
 to all participating clients. This message will repeat for every player
 
 | Variable       | Size | Description                           |
@@ -38,26 +39,26 @@ to all participating clients. This message will repeat for every player
 | pid            |      1         | short generated player id for faster in-game messages |
 | track number   |      1         | player's racing track number          |
 
-* When all players are connected and waiting, server sends game start signal:
+5) When all players are connected and waiting, server sends game start signal:
 
 | Variable       | Size | Description                           |
 | ------------|:--------------:|---------------------------------------|
 | message     |      4         | GOGO (0x474f474f)                     |
 
-* When game client receives the start signal, it responds the same:
+6) When game client receives the start signal, it responds the same:
 
 | Variable       | Size | Description                           |
  ------------|:--------------:|---------------------------------------|
 | message     |      4         | GOGO (0x474f474f)                     |
 
-* When all clients responded server sends start once again.
+7) When all clients responded server sends start once again.
 When client receives this it should start the game calculations.
 
 | Variable       | Size | Description                           |
 | -----------|:--------------:|---------------------------------------|
 | message    |      4         | GOGO (0x474f474f)                     |
 
-* Following packet is periodically sent by server to synchronize client state;
+8) Following packet is periodically sent by server to synchronize client state;
 Client will receive state updates for all participating players. Special action number will
 mark game end, to simplify message parsing.
 
@@ -71,7 +72,7 @@ mark game end, to simplify message parsing.
 |            |                | * 2 - accelerate                      |
 |            |                | * 255 - game over                     |
 
-* Following packet is sent by client when player performs an action. Special action id will be
+9) Following packet is sent by client when player performs an action. Special action id will be
 sent if the player decided to leave game in the middle.
 
 | Variable       | Size | Description                           |
@@ -81,8 +82,16 @@ sent if the player decided to leave game in the middle.
 |             |                | * 2 - accelerate                      |
 |             |                | * 255 - player quit                   |
 
+11) If the client quit or disconnected from game in progress, it may reenter the game by
+sending 
 
-* Following packet sent by server to inform client of match result; It repeats according to number of players:
+| Variable       | Size | Description                           |
+ ------------|:--------------:|---------------------------------------|
+| message     |      4         | HELP (0x48454c50 )                     |
+
+* Server will respond by resending game messages 4,5 and 8, after which the client may start the calculations.
+
+10) Following packet sent by server to inform client of match result; It repeats according to number of players:
 
 | Variable       | Size | Description                           |
 | -----------|:--------------:|---------------------------------------|

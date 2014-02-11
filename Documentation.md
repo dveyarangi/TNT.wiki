@@ -78,8 +78,7 @@ mark game end, to simplify message parsing.
 | -----------|:--------------:|---------------------------------------|
 | pid        |      1         | player this packet addresses          |
 | state time |      4         | time of the character this state      |
-| x position |      4         |                                       |
-| y position |      4         |                                       |
+| position   |      4         | position of the character on the route|                                                     
 | action     |      1         | * 1 - jump                            |
 |            |                | * 2 - accelerate                      |
 |            |                | * 255 - game over                     |

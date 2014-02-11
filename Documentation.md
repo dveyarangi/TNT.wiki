@@ -8,36 +8,48 @@
 1) When game client connects to game server it introduces himself by his unique ID:
 (in the future this will be replaced with more secure handshake)
 
-| Variable       | Size | Description                           |
-| ---------------|:--------------:|---------------------------------------|
-| player id      |      16         | player's unique id, known to server  |
+```json
+{
+    "@type" : "tnt.protocol.Auth",
+    "playerId" : "<player's unique id, known to server>"
+}
+```
+
 
 2) When player wants a game with random opponents,  it declares to the server.
 At this stage, game client should enter some waiting state, with "cancel" button for player
 
-| Variable       | Size | Description                           |
-| ---------------|:--------------:|---------------------------------------|
-| message        |      4         | GAME (0x47414d45)                       |
-| game type      |      2         | just 0x01 for now                      |
-| character id   |      16        | id of the character the player chose to use |
+```json
+{
+    "@type" : "tnt.protocol.GameRequest",
+    "gameType" : "<game type, just 1 for now>",
+    "characterId" : "<id of the character the player chose to use>"
+}
+```
 
 3) If player decides to leave game during the game waiting stage:
 
-| Variable       | Size | Description                           |
-| ------------|:--------------:|---------------------------------------|
-| message     |      4         | QUIT(0x51554954 )                     |
-
+```json
+{
+    "@type" : "tnt.protocol.Quit"
+}
+```
 
 4) Now server will look for opponents, when game is ready it will dispatch following
 to all participating clients. This message will repeat for every player
 
-| Variable       | Size | Description                           |
-| ---------------|:--------------:|---------------------------------------|
-| message        |      4         | GAME (0x47414d45)                                |
-| player id      |      16        | player's unique id, known to server  |
-| character id   |      16        | id of the character the player chose to use |
-| pid            |      1         | short generated player id for faster in-game messages |
-| track number   |      1         | player's racing track number          |
+```json
+{
+    "@type"       : "tnt.protocol.GameFound",
+    "gameType"    : "<game type, just 1 for now>",
+    "playerId"    : "<player's unique id, known to server>",
+    "characterId" : "<id of the character the player chose to use>",
+    "pid"         : "<short generated player id for faster in-game messages>",
+    "gameData"    : { 
+        "trackNumber" : "1"
+    }
+}
+```
 
 5) When all players are connected and waiting, server sends game start signal:
 

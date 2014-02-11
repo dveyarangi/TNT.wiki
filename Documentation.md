@@ -96,20 +96,22 @@ sent if the player decided to leave game in the middle.
 
 10) Following packet sent by server to inform client of match result; It repeats according to number of players:
 
-| Variable       | Size | Description                           |
-| -----------|:--------------:|---------------------------------------|
-| message    |      4         | STOP (0x53544f50)                     |
-| pid        |      1         | player this packet addresses          |
-| time       |      4         | game time the player finished         |
-| position   |      1         | player finishing place                |
+```json
+{
+    "@type" : "tnt.protocol.Quit",
+    "pid"   : "<layer this packet addresses>",
+    "time"  : "<game time the player finished>",
+    "position : "<player finishing rank>"
+}
+```
 
 11) If the client quit or disconnected from game in progress, it may reenter the game by
 sending 
-
-| Variable       | Size | Description                           |
- ------------|:--------------:|---------------------------------------|
-| message     |      4         | HELP (0x48454c50 )                     |
-
+```json
+{
+    "@type" : "tnt.protocol.Help",
+}
+```
 * Server will respond by resending game messages 4,5 and 8, after which the client may start the calculations. If the game is already over, message 10 will be sent.
 
 

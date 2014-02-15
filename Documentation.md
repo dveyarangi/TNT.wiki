@@ -10,13 +10,18 @@
 
 ```json
 {
-    "@type" : "tnt.protocol.Auth",
     "playerId" : "<player's unique id, known to server>"
 }
 ```
 
+2) The server responds with one of the following auth results (JSON format):
+   - "0" - OK
+   - "1" - FAILED_UNKNOWN_PLAYER
+   - "2" - FAILED_INVALID_CREDENTIALS
+   - "255" - FAILED_SERVER_ERROR
 
-2) When player wants a game with random opponents,  it declares to the server.
+
+3) When player wants a game with random opponents,  it declares to the server.
 At this stage, game client should enter some waiting state, with "cancel" button for player
 
 ```json
@@ -27,7 +32,7 @@ At this stage, game client should enter some waiting state, with "cancel" button
 }
 ```
 
-3) If player decides to leave game during the game waiting stage:
+4) If player decides to leave game during the game waiting stage:
 
 ```json
 {
@@ -35,7 +40,7 @@ At this stage, game client should enter some waiting state, with "cancel" button
 }
 ```
 
-4) Now server will look for opponents, when game is ready it will dispatch following
+5) Now server will look for opponents, when game is ready it will dispatch following
 to all participating clients. This message will repeat for every player
 
 ```json
@@ -51,26 +56,26 @@ to all participating clients. This message will repeat for every player
 }
 ```
 
-5) When all players are connected and waiting, server sends game start signal:
+6) When all players are connected and waiting, server sends game start signal:
 
 | Variable       | Size | Description                           |
 | ------------|:--------------:|---------------------------------------|
 | message     |      4         | GOGO (0x474f474f)                     |
 
-6) When game client receives the start signal, it responds the same:
+7) When game client receives the start signal, it responds the same:
 
 | Variable       | Size | Description                           |
  ------------|:--------------:|---------------------------------------|
 | message     |      4         | GOGO (0x474f474f)                     |
 
-7) When all clients responded server sends start once again.
+8) When all clients responded server sends start once again.
 When client receives this it should start the game calculations.
 
 | Variable       | Size | Description                           |
 | -----------|:--------------:|---------------------------------------|
 | message    |      4         | GOGO (0x474f474f)                     |
 
-8) Following packet is periodically sent by server to synchronize client state;
+9) Following packet is periodically sent by server to synchronize client state;
 Client will receive state updates for all participating players. Special action number will
 mark game end, to simplify message parsing.
 
@@ -83,7 +88,7 @@ mark game end, to simplify message parsing.
 |            |                | * 2 - accelerate                      |
 |            |                | * 255 - game over                     |
 
-9) Following packet is sent by client when player performs an action. Special action id will be
+10) Following packet is sent by client when player performs an action. Special action id will be
 sent if the player decided to leave game in the middle.
 
 | Variable       | Size | Description                           |
@@ -93,7 +98,7 @@ sent if the player decided to leave game in the middle.
 |             |                | * 2 - accelerate                      |
 |             |                | * 255 - player quit                   |
 
-10) Following packet sent by server to inform client of match result; It repeats according to number of players:
+11) Following packet sent by server to inform client of match result; It repeats according to number of players:
 
 ```json
 {
@@ -104,14 +109,14 @@ sent if the player decided to leave game in the middle.
 }
 ```
 
-11) If the client quit or disconnected from game in progress, it may reenter the game by
+12) If the client quit or disconnected from game in progress, it may reenter the game by
 sending 
 ```json
 {
     "@type" : "tnt.protocol.Help",
 }
 ```
-* Server will respond by resending game messages 4,5 and 8, after which the client may start the calculations. If the game is already over, message 10 will be sent.
+* Server will respond by resending game messages 5,6 and 9, after which the client may start the calculations. If the game is already over, message 11 will be sent.
 
 
 

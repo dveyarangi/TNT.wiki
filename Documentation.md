@@ -18,6 +18,7 @@
    - "0" - OK
    - "1" - FAILED_UNKNOWN_PLAYER
    - "2" - FAILED_INVALID_CREDENTIALS
+   - "3" - FAILED_ALREADY_LOGGED_IN
    - "255" - FAILED_SERVER_ERROR
 
 
@@ -26,7 +27,7 @@ At this stage, game client should enter some waiting state, with "cancel" button
 
 ```json
 {
-    "@type" : "tnt.protocol.GameRequest",
+    "type" : "GameRequest",
     "gameType" : "<game type, just 1 for now>",
     "characterId" : "<id of the character the player chose to use>"
 }
@@ -36,7 +37,7 @@ At this stage, game client should enter some waiting state, with "cancel" button
 
 ```json
 {
-    "@type" : "tnt.protocol.Quit"
+    "type" : "Quit"
 }
 ```
 
@@ -45,7 +46,7 @@ to all participating clients. This message will repeat for every player
 
 ```json
 {
-    "@type"       : "tnt.protocol.GameFound",
+    "type"       : "GameDetails",
     "gameType"    : "<game type, just 1 for now>",
     "playerId"    : "<player's unique id, known to server>",
     "characterId" : "<id of the character the player chose to use>",
@@ -102,7 +103,7 @@ sent if the player decided to leave game in the middle.
 
 ```json
 {
-    "@type" : "tnt.protocol.Quit",
+    "type" : "Quit",
     "pid"   : "<layer this packet addresses>",
     "time"  : "<game time the player finished>",
     "position : "<player finishing rank>"
@@ -113,7 +114,7 @@ sent if the player decided to leave game in the middle.
 sending 
 ```json
 {
-    "@type" : "tnt.protocol.Help",
+    "type" : "Help",
 }
 ```
 * Server will respond by resending game messages 5,6 and 9, after which the client may start the calculations. If the game is already over, message 11 will be sent.

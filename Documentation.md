@@ -46,14 +46,17 @@ to all participating clients. This message will repeat for every player
 
 ```json
 {
-    "type"       : "GameDetails",
-    "gameType"    : "<game type, just 1 for now>",
-    "playerId"    : "<player's unique id, known to server>",
-    "characterId" : "<id of the character the player chose to use>",
-    "pid"         : "<short generated player id for faster in-game messages>",
-    "gameData"    : { 
-        "trackNumber" : "1"
-    }
+    "players" : [
+        {
+            "playerId"    : "<player's unique id, known to server>",
+            "characterId" : "<id of the character the player chose to use>",
+            "pid"         : "<short generated player id for faster in-game messages>",
+            "gameData"    : { 
+               "trackNumber" : "1"
+            }
+        },
+       ....
+   ]
 }
 ```
 

@@ -41,8 +41,8 @@ At this stage, game client should enter some waiting state, with "cancel" button
 }
 ```
 
-5) Now server will look for opponents, when game is ready it will dispatch following
-to all participating clients. This message will repeat for every player
+5) Now server will look for opponents, and will periodically dispatch following
+to all participating clients (as the new players join or leave the game room):
 
 ```json
 {

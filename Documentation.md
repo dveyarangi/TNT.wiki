@@ -60,11 +60,12 @@ to all participating clients. This message will repeat for every player
 }
 ```
 
-6) When all players are connected and waiting, server sends game start signal:
+6) When all players are connected and waiting, server sends game start signal (still JSON:
 
-| Variable       | Size | Description                           |
-| ------------|:--------------:|---------------------------------------|
-| message     |      4         | GOGO (0x474f474f)                     |
+```json
+"GO"
+```
+* From this point and on game and server communicate via binary protocol. Quit message will be ignored.
 
 7) When game client receives the start signal, it responds the same:
 

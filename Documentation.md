@@ -4,6 +4,7 @@
 
 ## Protocol description
 
+### Authentication
 
 1) When game client connects to game server it introduces himself by his unique ID:
 (in the future this will be replaced with more secure handshake)
@@ -20,6 +21,8 @@
    - "2" - FAILED_INVALID_CREDENTIALS
    - "3" - FAILED_ALREADY_LOGGED_IN
    - "255" - FAILED_SERVER_ERROR
+
+### Game setup
 
 
 3) When player wants a game with random opponents,  it declares to the server.
@@ -67,6 +70,8 @@ to all participating clients (as the new players join or leave the game room):
 ```
 * From this point and on game and server communicate via binary protocol. Quit message will be ignored.
 
+### In-game protocol
+
 7) When game client receives the start signal, it responds the same:
 
 | Variable       | Size | Description                           |
@@ -104,6 +109,8 @@ sent if the player decided to leave game in the middle.
 |             |                | * 255 - player quit                   |
 
 11) Following packet sent by server to inform client of match result; It repeats according to number of players:
+
+### Game results
 
 ```json
 {
